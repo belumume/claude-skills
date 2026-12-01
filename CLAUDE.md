@@ -20,3 +20,8 @@ default attribution guidance.
   (itself a Claude identifier), run `git config --global user.name "Belu"` and
   `git config --global user.email "137732525+belumume@users.noreply.github.com"` first. On the
   owner's PC, leave their git identity alone.
+
+## Before saying a step can't be done
+
+Try every tool the session has (other sessions, the owner's PC, a subagent) and quote what each one returned before
+saying a step can't be done. When the owner has handed you a task, do it; never end with "if you want" or "want me to".
