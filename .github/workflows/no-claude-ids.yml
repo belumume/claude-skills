@@ -7,16 +7,19 @@ name: No Claude IDs
 # commit's own message is GitHub's "Merge pull request #N from ..." line plus
 # the PR title, unless someone types a custom message when merging, which
 # this skip trusts). Direct pushes and rebase merges to the default branch
-# still run.
+# still run. Draft pull requests are skipped too: their commits are checked
+# when the pull request is marked ready for review, and again by the push to
+# the default branch if they are rebase-merged.
 on:
   push:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
 jobs:
   check:
     if: >-
-      github.event_name == 'pull_request' ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.draft) ||
       (github.ref_name == github.event.repository.default_branch &&
        !startsWith(github.event.head_commit.message, 'Merge pull request #'))
     # One-CPU runner: a third of the price of ubuntu-latest, plenty for this job.

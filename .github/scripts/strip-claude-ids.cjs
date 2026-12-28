@@ -25,7 +25,8 @@ const BARE = new RegExp(String.raw`<${URL}>|\(${URL}\)|${URL}`, 'gi');
 // The harness's two-line attribution block: an HTML marker, then the header.
 // Assembled from parts so the repo's link guard doesn't read this line as the marker.
 const MARKER = new RegExp(String.raw`^\s*<!--.*claude-projects-${'attribution'}.*-->\s*$`, 'i');
-const HEADER = /^\s*_?Requested by\b.*\bproject thread\b/i;
+// The end check allows an italic header's closing underscore (a word character for \b).
+const HEADER = /^\s*_?Requested by\b.*\bproject thread(?![A-Za-z0-9])/i;
 
 function clean(body) {
   if (!body) return body;
